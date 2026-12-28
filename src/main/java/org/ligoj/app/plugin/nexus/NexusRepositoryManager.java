@@ -56,7 +56,7 @@ class NexusRepositoryManager {
 		final var entity = response.getEntity();
 		if (entity != null) {
 			try {
-				request.setResponse(EntityUtils.toString(entity, StandardCharsets.UTF_8));
+				request.setResponse(EntityUtils.toString(entity, StandardCharsets.UTF_8, Integer.MAX_VALUE));
 			} catch (final ParseException e) {
 				log.warn("Unreadable Nexus response of {} {}", request.getMethod(), request.getUrl());
 			}
